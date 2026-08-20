@@ -58,7 +58,7 @@ map('n', '<Leader>xx', ':.lua<CR>')
 map('v', '<Leader>x', ':lua<CR>')
 
 -- jot
-map('n', '<leader>j', Jot, { desc = 'jot notes' })
+-- map('n', '<leader>j', Jot, { desc = 'jot notes' })
 
 -- copy path
 map('n', '<Leader>cp', function()
@@ -79,3 +79,6 @@ map('n', '<Leader>r', ':Recompile<CR>')
 -- lsp
 map('n', '<Leader>lsi', '<cmd>LspInfo<CR>', { desc = '[L]SP [I]nfo' })
 map('n', '<Leader>lsr', '<cmd>LspRestart<CR>', { desc = '[L]SP [R]estart' })
+
+-- remap jj to esc
+map('i', 'jj', '<Esc>', { desc = 'Exit insert mode with jj' })

@@ -10,6 +10,7 @@ local parsers = {
   'luadoc',
   'markdown',
   'markdown_inline',
+  'python',
   'query',
   'vim',
   'vimdoc',
@@ -22,6 +23,8 @@ return {
   build = ':TSUpdate',
   config = function()
     local treesitter = require 'nvim-treesitter'
+
+    vim.opt.rtp:prepend(vim.fn.stdpath 'data' .. '/site') -- add this line
 
     treesitter.setup {
       install_dir = vim.fn.stdpath 'data' .. '/site',
@@ -37,7 +40,12 @@ return {
           return
         end
 
-        if not pcall(vim.treesitter.start, args.buf, lang) then
+        -- if not pcall(vim.treesitter.start, args.buf, lang) then
+        --   return
+        -- end
+        local ok, err = pcall(vim.treesitter.start, args.buf, lang)
+        if not ok then
+          vim.notify('Treesitter failed to start: ' .. tostring(err), vim.log.levels.ERROR)
           return
         end
 

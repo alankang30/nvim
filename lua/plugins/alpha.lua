@@ -63,11 +63,11 @@ return {
       print 'No images inside headers folder.'
     end
 
-    dashboard.section.buttons.val = {
-      dashboard.button('r', 'randomize image', function()
-        change_header()
-      end),
-    }
+    -- dashboard.section.buttons.val = {
+    --   dashboard.button('r', 'randomize image', function()
+    --     change_header()
+    --   end),
+    -- }
 
     dashboard.config.layout = {
       -- { type = 'padding', val = 70 },
